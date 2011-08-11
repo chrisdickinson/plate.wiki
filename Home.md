@@ -1,1 +1,11 @@
-Welcome to the plate wiki!
+# Plate
+## (Yet Another) JavaScript Django Template Library
+
+### Getting Started
+* In Browser
+* In Node
+
+### Writing Template Tags
+* A simple (Synchronous) Template Tag
+* An somewhat-more-complex (Asynchronous) Template Tag
+* Caveats
