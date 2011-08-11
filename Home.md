@@ -6,6 +6,6 @@
 * [[Getting Started / In Node]]
 
 ### Writing Template Tags
-* A simple (Synchronous) Template Tag
+* [[A Simple Template Tag]]
 * An somewhat-more-complex (Asynchronous) Template Tag
 * Caveats
