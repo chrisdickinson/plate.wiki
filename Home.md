@@ -7,5 +7,5 @@
 
 ### Writing Template Tags
 * [[A Simple Template Tag]]
-* An somewhat-more-complex (Asynchronous) Template Tag
+* [[A Complex Template Tag]]
 * Caveats
