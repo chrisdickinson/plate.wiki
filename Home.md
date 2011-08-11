@@ -2,7 +2,7 @@
 ## (Yet Another) JavaScript Django Template Library
 
 ### Getting Started
-* In Browser
+* [[Getting Started / In Browser]]
 * In Node
 
 ### Writing Template Tags
