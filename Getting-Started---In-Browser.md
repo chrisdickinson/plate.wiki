@@ -83,7 +83,6 @@ $(function() {
   // the `Meta` object is a handy way to define defaults
   // for all of your `plate.Template` instances.
 
-  var loader;
   plate.Template.Meta.registerPlugin(
     // plate looks for a plugin called 'loader' when loading templates.
     'loader',
