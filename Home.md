@@ -3,7 +3,7 @@
 
 ### Getting Started
 * [[Getting Started / In Browser]]
-* In Node
+* [[Getting Started / In Node]]
 
 ### Writing Template Tags
 * A simple (Synchronous) Template Tag
