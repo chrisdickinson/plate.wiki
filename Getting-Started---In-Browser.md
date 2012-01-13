@@ -20,6 +20,11 @@ $ cat plate.js | jsmin > plate.min.js
 $ cat plate.js | uglifyjs > plate.min.js
 ````
 
+> ### using uglify to minify
+>
+> you should be able to install the above `uglifyjs` command by
+> using `npm install -g uglify-js`.
+
 ## A Simple Example
 
 Plate is designed to be framework agnostic, but plays nicely with jQuery et. al. Let's write a simple template:
