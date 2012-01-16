@@ -63,7 +63,7 @@ And our template can look like this:
 
 And you're pretty much done getting started!
 
-# Using Plate with Express
+# Using Plate with Express <a id="wiki-express" href="#wiki-express">#</a>
 
 If you have `express` installed, `plate` will automatically have a `compile` method that can be registered with `express`. **You will still need to configure your template loader.**
 
