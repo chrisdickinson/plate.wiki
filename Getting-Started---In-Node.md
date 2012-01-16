@@ -62,3 +62,42 @@ And our template can look like this:
 ````
 
 And you're pretty much done getting started!
+
+# Using Plate with Express
+
+If you have `express` installed, `plate` will automatically have a `compile` method that can be registered with `express`. **You will still need to configure your template loader.**
+
+````javascript
+// configure.js
+var plate = require('plate')
+  , Loader = require('plate/lib/plugins/loaders/filesystem').Loader
+  , path = require('path')
+
+module.exports = function configure(app, dir) {
+  var plugin = new Loader([dir]).getPlugin()
+
+  app.register('.html', plate)
+  app.set('views', dir)
+  app.set('view engine', 'html')
+  plate.Template.Meta.registerPlugin('loader', plugin)
+}
+````
+
+````javascript
+// app.js
+var express = require('express')
+  , plate = require('plate')
+  , configure = require('./configure')
+  , app
+
+app = express.createServer()
+
+configure(app, __dirname + '/views')
+
+app.get('/', function(req, res){
+  res.render('index', { layout: false, title: 'Plate Example' })
+});
+
+app.listen(3000);
+console.log('Express app started on port 3000');
+````
