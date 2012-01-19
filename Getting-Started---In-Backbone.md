@@ -8,13 +8,28 @@ Build Plate in the same manner as suggested on [Getting Started / in Browser](ht
 
 ## Integration
 
-You should
+Bring in the necessary scripts, and setup a template using `type="text/html"`:
 
 ````html
 <script type="text/javascript" src="/js/underscore-1.3.0.min.js"></script>
 <script type="text/javascript" src="/js/backbone-0.5.3.min.js"></script>
 <script type="text/javascript" src="/js/plate.js"></script>
-<script type="text/javascript">
+<script id="entry-template" type="text/html">
+  <h2>{{ title|capfirst }}</h2>
+
+  <p>
+    {{ content|linebreaks }}
+  </p>
+
+  <div class="meta">
+    Posted on {{ pub_date|date:"F j, Y" }} by {{ user.username }}.
+  </div>
+</script>
+````
+
+In your code (which can be included inline in a script tag:
+
+````javascript
   // Use this loader (from https://github.com/chrisdickinson/plate/wiki/Getting-Started---In-Browser)
   // to make ``include`` & ``extends`` work with ``<script type="text/html">`` style tags.
   plate.Template.Meta.registerPlugin(
@@ -63,23 +78,9 @@ You should
       $('#content').append(be.render().el);
     }
   });
-</script>
-
-<!-- Elsewhere on the page... -->
-<script id="entry-template" type="text/html">
-  <h2>{{ title|capfirst }}</h2>
-
-  <p>
-    {{ content|linebreaks }}
-  </p>
-
-  <div class="meta">
-    Posted on {{ pub_date|date:"F j, Y" }} by {{ user.username }}.
-  </div>
-</script>
 ````
 
 There are important bits here. The first is the ``new plate.Template('{% extends "entry-template" %}')`` (which loads the template source from the ``<script id="entry-template" type="text/html">`` tag).
 
-The second is the actual rendering. Like normal, we hand the template the modelsBecause there's a callback involved (remember, Plate is asynchronous), we lose ``this`` when we enter the callback, so we use the closure & stash ``this`` into the ``self`` variable for later use. Once we're in the callback, we've got the rendered
+The second is the actual rendering. Like normal, we hand the template the models. Because there's a callback involved (remember, Plate is asynchronous), we lose ``this`` when we enter the callback, so we use the closure & stash ``this`` into the ``self`` variable for later use. Once we're in the callback, we've got the rendered
 data which we can inject into the element with the ``$(self.el).html(...)`` call. 
