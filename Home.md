@@ -4,6 +4,7 @@
 ### Getting Started
 * [[Getting Started / In Browser]]
 * [[Getting Started / In Node]]
+* [[Getting Started / In Backbone]]
 
 ### Writing Template Tags
 * [[A Simple Template Tag]]
