@@ -7,6 +7,7 @@
 * [[Getting Started / In Backbone]]
 
 ### Writing Template Tags
+* [[A Simple Template Filter]]
 * [[A Simple Template Tag]]
 * [[A Complex Template Tag]]
 * Caveats
