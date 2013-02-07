@@ -40,7 +40,7 @@ NowNode.parse = function(contents, parser) {
   // we're looking at the context-modifying variant of this tag
   if(match) {
     var contextVar = match[1]
-      , nodes = parser.parseUntil(['endnow']);
+      , nodes = parser.parse(['endnow']);
 
     // the parser will leave the last token
     // on the stack -- so that we can switch
@@ -79,7 +79,7 @@ NowNode.prototype.render = function(context, ready) {
 
         // render our nodelist using the new
         // context.
-        this.nodelist.render(ctxt, ready);
+        this.nodes.render(ctxt, ready);
     } else {
         // the old behavior
         ready(null, new Date());
