@@ -9,10 +9,10 @@ We'll create a filter that allows us to pull out the hostname of a url, turning 
 ````javascript
 <script type="text/javascript" src="/js/plate.min.js">
 <script type="text/javascript">
-var hostname = function(callback, url) {
+var hostname = function(url) {
   var anchor = document.createElement('a');
   anchor.href = url;
-  return callback(null, anchor.hostname);
+  return anchor.hostname
 };
 
 plate.Template.Meta.registerFilter('hostname', hostname);
